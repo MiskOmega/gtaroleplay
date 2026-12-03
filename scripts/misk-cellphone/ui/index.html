@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="phone-container" class="hidden">
+        <div class="phone-frame">
+            
+            <div class="status-bar">
+                <span id="clock">00:00</span>
+                <div class="status-icons">
+                    <i class="fa-solid fa-signal"></i>
+                    <i class="fa-solid fa-battery-full"></i>
+                </div>
+            </div>
+
+            <div class="phone-screen">
+                
+                <div id="home-screen">
+                    <div style="font-size: 0.65rem; color: var(--text-dim); text-align: right; border-bottom: 1px solid var(--border); padding-bottom: 5px; margin-bottom: 10px;">
+                        AUTH: <span id="owner-name" style="color: var(--terminal-green);">UNKNOWN</span>
+                    </div>
+
+                    <div class="app-grid">
+                        <div class="app-tile" onclick="openApp('dialer')" style="--app-color: var(--terminal-green);">
+                            <div class="app-icon"><i class="fa-solid fa-phone"></i></div>
+                            <span class="app-label">DIALER</span>
+                        </div>
+                        <div class="app-tile" onclick="openApp('messages')" style="--app-color: var(--terminal-green);">
+                            <div class="app-icon"><i class="fa-solid fa-comment"></i></div>
+                            <span class="app-label">TEXTS</span>
+                        </div>
+                        <div class="app-tile" onclick="openApp('contacts')" style="--app-color: var(--text-main);">
+                            <div class="app-icon"><i class="fa-solid fa-address-book"></i></div>
+                            <span class="app-label">CONTS</span>
+                        </div>
+                        <div class="app-tile" onclick="openApp('camera')" style="--app-color: var(--text-main);">
+                            <div class="app-icon"><i class="fa-solid fa-camera"></i></div>
+                            <span class="app-label">CAM</span>
+                        </div>
+
+                        <div class="app-tile" onclick="openApp('bleeter')" style="--app-color: var(--misk-blue);">
+                            <div class="app-icon"><i class="fa-solid fa-hashtag"></i></div>
+                            <span class="app-label">BLEET</span>
+                        </div>
+                        <div class="app-tile" onclick="openApp('bank')" style="--app-color: #d4af37;">
+                            <div class="app-icon"><i class="fa-solid fa-building-columns"></i></div>
+                            <span class="app-label">BANK</span>
+                        </div>
+                        <div class="app-tile" onclick="openApp('garage')" style="--app-color: #f59e0b;">
+                            <div class="app-icon"><i class="fa-solid fa-car"></i></div>
+                            <span class="app-label">GARAGE</span>
+                        </div>
+                        <div class="app-tile" onclick="openApp('settings')" style="--app-color: var(--text-dim);">
+                            <div class="app-icon"><i class="fa-solid fa-gear"></i></div>
+                            <span class="app-label">CFG</span>
+                        </div>
+                        
+                        <div class="app-tile" onclick="openApp('hacknet')" style="--app-color: var(--dva-pink);">
+                            <div class="app-icon"><i class="fa-solid fa-terminal"></i></div>
+                            <span class="app-label">HACK</span>
+                        </div>
+                        
+                        <div class="app-tile" onclick="openApp('miskos')" style="--app-color: var(--text-dim);">
+                            <div class="app-icon"><i class="fa-solid fa-network-wired"></i></div>
+                            <span class="app-label">MISK_OS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="app-garage" class="app-view hidden">
+                    <div class="app-header">
+                        <button class="btn-back" onclick="closeApp()">[ < EXIT ]</button>
+                        <span style="color: #f59e0b;">VEHICLE_NET</span>
+                    </div>
+                    <div style="flex: 1; overflow-y: auto; padding: 15px;" id="garage-list">
+                        </div>
+                </div>
+
+                <div id="app-hacknet" class="app-view hidden">
+                    <div class="app-header">
+                        <button class="btn-back" onclick="closeApp()">[ < EXIT ]</button>
+                        <span style="color: var(--dva-pink);">HACK_NET</span>
+                    </div>
+                    <div style="flex: 1; position: relative;">
+                        <canvas id="gameCanvas"></canvas>
+                        <div class="hack-ui">
+                            <div class="hack-stats">
+                                <div>NODE <span id="roomVal" style="color: #fff;">00</span></div>
+                                <div>EXPLOITS <span id="arrowsVal" style="color: var(--dva-pink);">5</span></div>
+                            </div>
+                            <div class="hack-log" id="gameLog"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="app-bank" class="app-view hidden">
+                    <div class="app-header">
+                        <button class="btn-back" onclick="closeApp()">[ < EXIT ]</button>
+                        <span style="color: var(--terminal-green);">MISK_OMEGA BANK</span>
+                    </div>
+
+                    <div id="bank-loading" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; color: var(--terminal-green); margin-bottom: 15px;"></i>
+                        <div style="font-size: 0.7rem; color: var(--text-dim); letter-spacing: 2px;">OPENING BANK ACCOUNT...</div>
+                    </div>
+
+                    <div id="bank-setup" class="hidden" style="flex: 1; padding: 20px; display: flex; flex-direction: column; justify-content: center; text-align: center;">
+                        <i class="fa-solid fa-triangle-exclamation" style="font-size: 3rem; color: var(--dva-pink); margin-bottom: 15px;"></i>
+                        <div style="color: var(--dva-pink); font-weight: bold; margin-bottom: 10px;">NO ACCOUNT FOUND</div>
+                        <p style="font-size: 0.7rem; color: var(--text-dim); margin-bottom: 20px;">A checking account is required to execute transfers and participate in the local economy.</p>
+                        <button class="bank-btn btn-yes" onclick="createBankAccount()">INITIALIZE ACCOUNT</button>
+                    </div>
+
+                    <div id="bank-dashboard" class="hidden" style="flex: 1; overflow-y: auto; padding: 15px;">
+                        
+                        <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px; background: #111; padding: 10px; border: 1px solid var(--border-active);">
+                            <div class="profile-pic" onclick="openApp('socialscore')" style="background-image: url('https://picsum.photos/150/150?random=1');"></div>
+                            <div>
+                                <div style="font-size: 0.6rem; color: var(--text-dim);">AUTHORIZED USER</div>
+                                <div style="color: #fff; font-weight: bold; font-size: 0.9rem;" id="bank-ui-name">UNKNOWN</div>
+                                <div style="font-size: 0.6rem; color: var(--terminal-green); margin-top: 5px;">SOCIAL SCORE: PENDING</div>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+                            <div class="bank-card">
+                                <div class="bank-label">CASH ON HAND</div>
+                                <div class="bank-val" style="color: #fff;">$<span id="bank-ui-cash">0</span></div>
+                            </div>
+                            <div class="bank-card">
+                                <div class="bank-label">CHECKING ACCOUNT</div>
+                                <div class="bank-val" style="color: var(--terminal-green);">$<span id="bank-ui-bank">0</span></div>
+                            </div>
+                        </div>
+
+                        <div class="bank-card" style="margin-bottom: 20px; text-align: center; border-color: var(--terminal-green);">
+                            <div class="bank-label">ROUTING NUMBER</div>
+                            <div style="font-size: 1.8rem; font-weight: bold; color: var(--text-main); letter-spacing: 5px;" id="bank-ui-routing">------</div>
+                        </div>
+
+                        <div class="bank-card" style="margin-bottom: 20px;">
+                            <div class="bank-label" style="margin-bottom: 10px;">MANAGE FUNDS</div>
+                            <input type="number" id="bank-cash-input" class="bank-input" placeholder="AMOUNT ($)">
+                            <div style="display: flex; gap: 5px; margin-top: 5px;">
+                                <button class="bank-btn" style="flex: 1; color: var(--terminal-green);" onclick="bankDeposit()">DEPOSIT</button>
+                                <button class="bank-btn" style="flex: 1; color: #fff;" onclick="bankWithdraw()">WITHDRAW</button>
+                            </div>
+                        </div>
+
+                        <div class="bank-card" style="margin-bottom: 20px;">
+                            <div class="bank-label" style="margin-bottom: 10px;">WIRE TRANSFER (5% TAX)</div>
+                            <input type="text" id="bank-wire-routing" class="bank-input" placeholder="ROUTING # (CRA: 000000)" maxlength="6" style="margin-bottom: 5px;">
+                            <input type="number" id="bank-wire-amount" class="bank-input" placeholder="AMOUNT ($)" style="margin-bottom: 5px;">
+                            <button class="bank-btn btn-yes" style="width: 100%;" onclick="bankWire()">EXECUTE WIRE</button>
+                        </div>
+
+                        <div class="bank-card" style="border-color: var(--dva-pink);">
+                            <div class="bank-label" style="color: var(--dva-pink); margin-bottom: 10px;">DANGER: CLOSE ACCOUNT</div>
+                            <div id="delete-warning">
+                                <p style="font-size: 0.6rem; color: var(--text-dim); margin-bottom: 10px;">Warning: Closing your account will seize all remaining funds to the CRA.</p>
+                                <button class="bank-btn" style="width: 100%; border-color: var(--dva-pink); color: var(--dva-pink);" onclick="showDeleteConfirm()">CLOSE ACCOUNT</button>
+                            </div>
+                            
+                            <div id="delete-confirm-box" class="hidden">
+                                <p style="font-size: 0.6rem; color: #fff; margin-bottom: 5px;">Type your Routing Number to confirm:</p>
+                                <input type="text" id="delete-routing-input" class="bank-input" placeholder="ROUTING NUMBER" style="margin-bottom: 5px;">
+                                <button class="bank-btn" style="width: 100%; background: var(--dva-pink); color: #fff;" onclick="confirmBankDelete()">CONFIRM DELETION</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="app-dialer" class="app-view hidden">
+                    <div class="app-header">
+                        <button class="btn-back" onclick="closeApp()">[ < EXIT ]</button>
+                        <span>SECURE_COMMS</span>
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column;">
+                        <div class="dialer-display" id="dial-screen"></div>
+                        <div style="text-align: center; color: var(--text-dim); font-size: 0.7rem;" id="dial-status">ENTER NUMBER</div>
+                        
+                        <div class="dialer-pad">
+                            <div class="dial-btn" onclick="pressDial('1')">1<span class="dial-sub"></span></div>
+                            <div class="dial-btn" onclick="pressDial('2')">2<span class="dial-sub">ABC</span></div>
+                            <div class="dial-btn" onclick="pressDial('3')">3<span class="dial-sub">DEF</span></div>
+                            <div class="dial-btn" onclick="pressDial('4')">4<span class="dial-sub">GHI</span></div>
+                            <div class="dial-btn" onclick="pressDial('5')">5<span class="dial-sub">JKL</span></div>
+                            <div class="dial-btn" onclick="pressDial('6')">6<span class="dial-sub">MNO</span></div>
+                            <div class="dial-btn" onclick="pressDial('7')">7<span class="dial-sub">PQRS</span></div>
+                            <div class="dial-btn" onclick="pressDial('8')">8<span class="dial-sub">TUV</span></div>
+                            <div class="dial-btn" onclick="pressDial('9')">9<span class="dial-sub">WXYZ</span></div>
+                            <div class="dial-btn" onclick="pressDial('*')">*<span class="dial-sub"></span></div>
+                            <div class="dial-btn" onclick="pressDial('0')">0<span class="dial-sub">+</span></div>
+                            <div class="dial-btn" onclick="pressDial('#')">#<span class="dial-sub"></span></div>
+                            
+                            <div></div> <div class="dial-btn dial-call-btn" onclick="executeCall()"><i class="fa-solid fa-phone"></i></div>
+                            <div class="dial-btn" style="background:transparent; border:none; color:var(--text-dim);" onclick="clearDial()"><i class="fa-solid fa-delete-left"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="app-settings" class="app-view hidden">
+                    <div class="app-header">
+                        <button class="btn-back" onclick="closeApp()">[ < EXIT ]</button>
+                        <span>TERMINAL_CFG</span>
+                    </div>
+                    <div class="settings-menu">
+                        <div style="color: var(--text-dim); font-size: 0.7rem; margin-bottom: 5px;">ACCENT COLOR</div>
+                        <button class="theme-btn" onclick="setTheme('white')">GHOST WHITE <div style="width:15px; height:15px; background:#fff; border-radius:50%;"></div></button>
+                        <button class="theme-btn" onclick="setTheme('red')">CRITICAL RED <div style="width:15px; height:15px; background:#ff3366; border-radius:50%;"></div></button>
+                        <button class="theme-btn" onclick="setTheme('blue')">SECURE BLUE <div style="width:15px; height:15px; background:#3b82f6; border-radius:50%;"></div></button>
+                        <button class="theme-btn" onclick="setTheme('green')">TERMINAL GREEN <div style="width:15px; height:15px; background:#00ff41; border-radius:50%;"></div></button>
+                        <button class="theme-btn" onclick="setTheme('rainbow')">RGB OVERRIDE <div style="width:15px; height:15px; background:linear-gradient(45deg, red, blue, green); border-radius:50%;"></div></button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="home-bar-container" id="close-btn">
+                <div class="home-bar">[ CLOSE TERMINAL ]</div>
+            </div>
+
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
